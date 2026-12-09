@@ -91,8 +91,8 @@ def psi(I: np.ndarray, percentile: int = 22) -> float:
         The perceptual sharpness score of the image.
     """
     # Parameters
-    BLOCKSIZE = 32        # Size for averaging of width measurements
-    THRESHOLD_W = 2       # Minimum sum of widths in block
+    block_size = 32        # Size for averaging of width measurements
+    threshold_w = 2       # Minimum sum of widths in block
     QUOTA_W = percentile / 100.0  # Fraction of blocks used
 
     # Sobel edge detection
@@ -199,18 +199,18 @@ def psi(I: np.ndarray, percentile: int = 22) -> float:
                     edge_widths[i, j] -= slope
 
     # Average edge widths per block
-    row_blocks = m // BLOCKSIZE
-    col_blocks = n // BLOCKSIZE
+    row_blocks = m // block_size
+    col_blocks = n // block_size
     avg_w = []
 
     for i in range(1, row_blocks - 1):
         for j in range(1, col_blocks - 1):
-            block_row = i * BLOCKSIZE
-            block_col = j * BLOCKSIZE
-            block_widths = edge_widths[block_row:block_row + BLOCKSIZE,
-                                       block_col:block_col + BLOCKSIZE]
+            block_row = i * block_size
+            block_col = j * block_size
+            block_widths = edge_widths[block_row:block_row + block_size,
+                                       block_col:block_col + block_size]
             w_sum = np.sum(block_widths)
-            if w_sum >= THRESHOLD_W:
+            if w_sum >= threshold_w:
                 avg_w.append(w_sum / np.count_nonzero(block_widths))
 
     avg_w = np.array(avg_w)

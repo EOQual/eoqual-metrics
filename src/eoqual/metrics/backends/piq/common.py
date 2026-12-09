@@ -40,9 +40,9 @@ try:
 except ImportError:
     _TORCH = False
 
-_device = None
-_dists_model = None
-_lpips_model = None
+_device = None  # pylint: disable=invalid-name  (cache, réassigné)
+_dists_model = None  # pylint: disable=invalid-name  (cache, réassigné)
+_lpips_model = None  # pylint: disable=invalid-name  (cache, réassigné)
 
 
 def piq_available() -> bool:

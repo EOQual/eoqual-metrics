@@ -344,7 +344,7 @@ def mssim(reference, query):
         comp_ssim = __ssim_modified(img1, img2, K)[1]
         return (comp_ssim[1], comp_ssim[2])
 
-    def __get_MVR(img1, img2, K, nlevs):
+    def __get_mvr(img1, img2, K, nlevs):
         (ssim_v, ssim_r) = (__n.zeros((nlevs, 1)), __n.zeros((nlevs, 1)))
         (ssim_v[0], ssim_r[0]) = __get_ssim(img1, img2, K)
         filt_kern = __get_filt_kern()
@@ -360,7 +360,7 @@ def mssim(reference, query):
     def __calc_mssim_mvr(img1, img2):
         (K, weights) = ((0.01, 0.03), (0.0448, 0.2856, 0.3001, 0.2363, 0.1333))
         (alpha, beta, lvl) = (0.1333, __n.matrix(weights).T, len(weights))
-        (ssim_m, ssim_v, ssim_r) = __get_MVR(img1, img2, K, lvl)
+        (ssim_m, ssim_v, ssim_r) = __get_mvr(img1, img2, K, lvl)
         m = ssim_m ** alpha
         v = (ssim_v ** beta).prod()
         r = (ssim_r ** beta).prod()
@@ -418,7 +418,7 @@ def __ssim_modified(reference, query, K):
         (s1, s2) = map(__n.sqrt, (__n.abs(s1s1), __n.abs(s2s2)))
         return (s1s1, s2s2, s1, s2, s12)
 
-    def __MVR_pos_kern(m, kern, s, s_square):
+    def __mvr_pos_kern(m, kern, s, s_square):
         (m11, m22, m12) = m
         (k1, k2) = kern
         (s1, s2) = s
@@ -428,8 +428,8 @@ def __ssim_modified(reference, query, K):
         R = (s12 + k2 / 2.0) / (s1 * s2 + k2 / 2.0)
         return (M, V, R)
 
-    def __MVR_neg_kern(m, s, s_square):
-        def __calcM(mu1, m11, m22, m12):
+    def __mvr_neg_kern(m, s, s_square):
+        def __calc_m(mu1, m11, m22, m12):
             ssim_ln = 2.0 * m12
             ssim_ld = m11 + m22
             index_l = ssim_ld > 0
@@ -437,7 +437,7 @@ def __ssim_modified(reference, query, K):
             M[index_l] = ssim_ln[index_l] / ssim_ld[index_l]
             return M
 
-        def __calcV(mu1, s1, s2, s11, s22):
+        def __calc_v(mu1, s1, s2, s11, s22):
             ssim_cn = 2.0 * s1 * s2
             ssim_cd = s11 + s22
             V = __n.ones(mu1.shape)
@@ -445,7 +445,7 @@ def __ssim_modified(reference, query, K):
             V[index_c] = ssim_cn[index_c] / ssim_cd[index_c]
             return V
 
-        def __calcR(mu1, s1, s2, s12):
+        def __calc_r(mu1, s1, s2, s12):
             (ssim_sn, ssim_sd) = (s12, s1 * s2)
             R = __n.ones(mu1.shape)
             (index1, index2) = (s1 > 0, s2 > 0)
@@ -458,9 +458,9 @@ def __ssim_modified(reference, query, K):
         (mu1, mu2, m11, m22, m12) = m
         (s1, s2) = s
         (s11, s22, s12) = s_square
-        M = __calcM(mu1, m11, m22, m12)
-        V = __calcV(mu1, s1, s2, s11, s22)
-        R = __calcR(mu1, s1, s2, s12)
+        M = __calc_m(mu1, m11, m22, m12)
+        V = __calc_v(mu1, s1, s2, s11, s22)
+        R = __calc_r(mu1, s1, s2, s12)
         return (M, V, R)
 
     def __get_composition_vector(img1, img2):
@@ -471,11 +471,11 @@ def __ssim_modified(reference, query, K):
         if kern1 > 0 and kern2 > 0:
             (m, kern, s) = ((m11, m22, m12), (kern1, kern2), (s1, s2))
             s_square = (s11, s22, s12)
-            (M, V, R) = __MVR_pos_kern(m, kern, s, s_square)
+            (M, V, R) = __mvr_pos_kern(m, kern, s, s_square)
         else:
             (m, s) = ((mu1, mu2, m11, m22, m12), (s1, s2))
             s_square = (s11, s22, s12)
-            (M, V, R) = __MVR_neg_kern(m, s, s_square)
+            (M, V, R) = __mvr_neg_kern(m, s, s_square)
         return (M, V, R)
 
     def __get_ssim_map(M, V, R):
@@ -558,7 +558,7 @@ def nqm(reference, query):
         u += [4 * (__n.logical_not((r >= 16) * (r <= 64)))]
         return u
 
-    def __get_G(r):
+    def __get_g(r):
         (w, u) = (__get_w(r), __get_u(r))
         phase = [__n.pi, __n.pi, 0.0, __n.pi, 0.0, __n.pi]
         dclf = __decompose_cos_log_filter
@@ -569,9 +569,9 @@ def nqm(reference, query):
         (xplane, yplane) = __n.mgrid[-y / 2:y / 2, -x / 2:x / 2]
         plane = (xplane + 1.0j * yplane)
         r = abs(plane)
-        G = __get_G(r)
-        Gshifted = map(__fftshift, G)
-        return [Gs.T for Gs in Gshifted]
+        G = __get_g(r)
+        G_shifted = map(__fftshift, G)
+        return [Gs.T for Gs in G_shifted]
 
     def __get_c(a, l_0):
         c = [a[0] / l_0]
@@ -684,7 +684,7 @@ def wsnr(reference, query):
         radfreq = abs(plane) / s
         return radfreq
 
-    def __generate_CSF(radfreq):
+    def __generate_csf(radfreq):
         a = -((0.114 * radfreq) ** 1.1)
         csf = 2.6 * (0.0192 + 0.114 * radfreq) * __n.exp(a)
         f = radfreq < 7.8909
@@ -716,7 +716,7 @@ def wsnr(reference, query):
     size = reference.shape
     (x, y) = (size[0], size[1])
     radfreq = __get_radial_frequency(x, y)
-    csf = __generate_CSF(radfreq)
+    csf = __generate_csf(radfreq)
     (err, err_wt, im) = __weighted_fft_domain(reference, query, csf)
     mse = __get_weighted_error_power(err_wt)
     mss = __get_signal_power(im)

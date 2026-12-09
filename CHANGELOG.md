@@ -4,7 +4,12 @@
 
 Non publié
 
-:   -   Référence technique découpée en documents spécialisés dans
+:   -   Nommage PEP 8 (snake_case, avec exception pour la notation
+        physique et mathématique). **Paramètres renommés** :
+        `fmeasure(image=...)` (ex-`Image`) et `lpc_si(beta_k=...)`
+        (ex-`Beta_k`) ; un appel positionnel est inchangé. Variables et
+        fonctions internes renommées, sans changement de résultat.
+    -   Référence technique découpée en documents spécialisés dans
         `docs/technique/` (architecture, Full-Reference, No-Reference,
         limites et pistes) ; les chapitres gardent leur numéro.
     -   Documentation réorganisée : documents techniques dans

@@ -244,7 +244,7 @@ def gmsd(
 
     if algo == "numpy":
         from ..backends.gmsd.numpy_impl import gmsd as _gmsd_numpy
-        return _gmsd_numpy(GT, P, returnMap=return_map)
+        return _gmsd_numpy(GT, P, return_map=return_map)
     if algo == "piq":
         _require_piq()
         from ..backends.piq.common import to_rgb_tensors

@@ -123,7 +123,7 @@ def _lowpassfilter(
     return fftshift(f)
 
 
-def _logGabor_2D(
+def _log_gabor_2d(
         im_shape: Tuple[int, int],
         norient: int,
         nscale: int,
@@ -153,14 +153,14 @@ def _logGabor_2D(
         Une liste de listes contenant les filtres de Log-Gaborpour chaque échelle et orientation.
     """
     # Paramètres du filtre
-    dThetaOnSigma = 1.5     # Rapport de l'intervalle angulaire à l'écart-type angulaire
-    minWaveLength = 4       # Longueur d'onde du filtre à la plus petite échelle
+    d_theta_on_sigma = 1.5     # Rapport de l'intervalle angulaire à l'écart-type angulaire
+    min_wave_length = 4       # Longueur d'onde du filtre à la plus petite échelle
 
     # Taille de l'image
     rows, cols = im_shape
     
     # Calcul de l'écart-type de la fonction Gaussienne angulaire
-    thetaSigma = np.pi / norient / dThetaOnSigma
+    theta_sigma = np.pi / norient / d_theta_on_sigma
     
     # Créer les plages xrane et yrange normalisées à +/- 0.5
     # Ajustement pour les tailles paires et impaires
@@ -196,22 +196,22 @@ def _logGabor_2D(
     lp = _lowpassfilter(im_shape, 0.45, 15) # Radius .45, 'sharpness' 15
 
     # Initialiser les composants radiaux (log-Gabor)
-    logGabor_filt = [None] * nscale
+    log_gabor_filt = [None] * nscale
     
     for s in range(nscale):
         # Calculer la longueur d'onde pour l'échelle courante
         if isinstance(scalefac, (list, np.ndarray)):
-            wavelength = minWaveLength * scalefac[s]
+            wavelength = min_wave_length * scalefac[s]
         else:
-            wavelength = minWaveLength * (scalefac ** s)
+            wavelength = min_wave_length * (scalefac ** s)
         
         # Fréquence centrale du filtre       
         fo = 1.0 / wavelength
 
         # Calculer le composant radial Log-Gabor
-        logGabor_filt[s]        = np.exp((-(np.log(radius/fo)**2)) / (2 * np.log(sigma)**2))
-        logGabor_filt[s]       *= lp    # Appliquer le filtre passe-bas  # type: ignore
-        logGabor_filt[s][0, 0]  = 0     # Remettre la fréquence 0 à zéro # type: ignore
+        log_gabor_filt[s]        = np.exp((-(np.log(radius/fo)**2)) / (2 * np.log(sigma)**2))
+        log_gabor_filt[s]       *= lp    # Appliquer le filtre passe-bas  # type: ignore
+        log_gabor_filt[s][0, 0]  = 0     # Remettre la fréquence 0 à zéro # type: ignore
     
     # Initialiser les composants angulaires
     spread = [None] * norient
@@ -226,14 +226,14 @@ def _logGabor_2D(
         dtheta = np.abs(np.arctan2(ds, dc))                     # Distance angulaire absolue
 
         # Calculer le composant angulaire
-        spread[o] = np.exp(-(dtheta**2) / (2 * thetaSigma**2))
+        spread[o] = np.exp(-(dtheta**2) / (2 * theta_sigma**2))
 
     # Boucle principale pour construire les filtres
     filter = [[None] * norient for _ in range(nscale)]
     for o in range(norient):
         for s in range(nscale):
             # Combiner les composants radial et angulaire
-            filter[s][o] = logGabor_filt[s] * spread[o] # type: ignore
+            filter[s][o] = log_gabor_filt[s] * spread[o] # type: ignore
 
     return filter # type: ignore
 
@@ -241,7 +241,7 @@ def _logGabor_2D(
 def lpc_si(
         im: np.ndarray,
         C: int=2,
-        Beta_k: float=1e-4, 
+        beta_k: float=1e-4, 
         scales: list=[1, 3/2, 2],
         norient: int=8,
         B: int=None, # type: ignore
@@ -256,7 +256,7 @@ def lpc_si(
         L'image d'entrée, représentée par un tableau NumPy 2D en niveaux de gris.
     C : int, optional
         Un paramètre de la formule. La valeur par défaut est 2.
-    Beta_k : float, optional
+    beta_k : float, optional
         Un petit terme pour éviter la division par zéro. La valeur par défaut est 1e-4.
     scales : List[float], optional
         Une liste des échelles des filtres de Log-Gabor. La valeur par défaut est [1, 3/2, 2].
@@ -282,7 +282,7 @@ def lpc_si(
         B = int(np.round(min(rows, cols) / 16))
 
     # Générer les filtres Log-Gabor
-    filters = _logGabor_2D(im.shape, norient, nscale, scales, 0.33)
+    filters = _log_gabor_2d(im.shape, norient, nscale, scales, 0.33)
 
     # Calculer la transformée de Fourier de l'image
     im_fft = fft2(im)
@@ -321,7 +321,7 @@ def lpc_si(
     # Calculer l'indice de saillance (si)
     sorted_si = np.sort(lpc_map_center.ravel())[::-1]  # Tri décroissant
     N = len(sorted_si)
-    u = np.exp(-np.arange(N) / (N - 1) / Beta_k)
+    u = np.exp(-np.arange(N) / (N - 1) / beta_k)
     si = np.sum(sorted_si * u) / np.sum(u)
 
     # Retourner en fonction du paramètre map

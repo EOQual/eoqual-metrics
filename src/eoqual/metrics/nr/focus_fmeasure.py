@@ -320,7 +320,7 @@ _OPERATORS: Dict[str, Callable[[npt.NDArray], float]] = {
 }
 
 
-def fmeasure(Image: npt.NDArray, algo: str, ROI: Optional[List[int]] = None) -> float:
+def fmeasure(image: npt.NDArray, algo: str, ROI: Optional[List[int]] = None) -> float:
     """
     Mesure le degré relatif de mise au point (focus) d'une image.
 
@@ -331,7 +331,7 @@ def fmeasure(Image: npt.NDArray, algo: str, ROI: Optional[List[int]] = None) -> 
 
     Parameters
     ----------
-    Image : npt.NDArray
+    image : npt.NDArray
         Image en niveaux de gris, shape ``(H, W)``.
     algo : str
         Nom de l'opérateur (voir :data:`MEASURES_FOCUS`), insensible à la casse.
@@ -348,7 +348,7 @@ def fmeasure(Image: npt.NDArray, algo: str, ROI: Optional[List[int]] = None) -> 
     Raises
     ------
     ValueError
-        Si ``Image`` n'est pas 2-D ou si ``algo`` est inconnu.
+        Si ``image`` n'est pas 2-D ou si ``algo`` est inconnu.
 
     Examples
     --------
@@ -356,16 +356,16 @@ def fmeasure(Image: npt.NDArray, algo: str, ROI: Optional[List[int]] = None) -> 
     >>> img = np.random.rand(256, 256) * 255
     >>> score = fmeasure(img, "GLVA")
     """
-    if Image.ndim > 2:
+    if image.ndim > 2:
         raise ValueError("L'image doit être en niveaux de gris !")
 
     if ROI is not None and len(ROI) > 0:
-        Image = Image[ROI[1]:ROI[1] + ROI[3], ROI[0]:ROI[0] + ROI[2]]
+        image = image[ROI[1]:ROI[1] + ROI[3], ROI[0]:ROI[0] + ROI[2]]
 
-    Image = Image.astype(np.float64)
+    image = image.astype(np.float64)
     algo = algo.upper()
 
     operator = _OPERATORS.get(algo)
     if operator is None:
         raise ValueError(f"Opérateur de focus inconnu : {algo!r}")
-    return operator(Image)
+    return operator(image)

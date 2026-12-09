@@ -55,10 +55,10 @@ def wavelet(
 
     energies: List[float] = []
     weights: List[float] = []
-    for i, (cH, cV, cD) in enumerate(coeffs[1:]):
-        e_h = np.log10(1.0 + np.mean(cH ** 2))
-        e_v = np.log10(1.0 + np.mean(cV ** 2))
-        e_d = np.log10(1.0 + np.mean(cD ** 2))
+    for i, (c_H, c_V, c_D) in enumerate(coeffs[1:]):
+        e_h = np.log10(1.0 + np.mean(c_H ** 2))
+        e_v = np.log10(1.0 + np.mean(c_V ** 2))
+        e_d = np.log10(1.0 + np.mean(c_D ** 2))
         e_level = 0.25 * (e_h + e_v) + 0.5 * e_d
         energies.append(e_level)
         weights.append(2.0 ** (level - i - 1))
