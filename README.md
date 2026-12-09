@@ -4,6 +4,8 @@
 
 # eoqual-metrics
 
+📖 **Documentation en ligne : <https://eoqual.github.io/eoqual-metrics/>** — documents techniques, notes de version et référence de l'API.
+
 Collection de métriques de qualité image (Full-Reference, No-Reference),
 pensée pour l'observation de la Terre — voir
 **[documents techniques](docs/technique/index.md)** pour le détail de
