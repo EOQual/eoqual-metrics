@@ -23,7 +23,7 @@ exclude = [
 python = ">=3.10,<4.0"
 # Briques numériques communes (fourier, edge, tiling), épinglées sur une
 # version : voir les règles de stabilité d'eoqual-core.
-eoqual-core = {git = "https://github.com/EOQual/eoqual-core.git", tag = "v0.6.0"}
+eoqual-core = {git = "https://github.com/EOQual/eoqual-core.git", tag = "v0.7.0"}
 numpy = "*"
 scipy = "*"
 scikit-image = ">0.20.0"
