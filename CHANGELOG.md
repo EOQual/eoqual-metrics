@@ -2,7 +2,7 @@
 
 ## Version History
 
-Non publié
+1.3.0 (2026-12-19)
 
 :   -   eoqual-core épinglé sur v0.6.0 (modules rangés en
         sous-paquets) : imports `eoqual.core.fourier.transform`,
