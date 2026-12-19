@@ -2,6 +2,12 @@
 
 ## Version History
 
+1.3.2 (2026-12-19)
+
+:   -   eoqual-core épinglé sur v0.8.0, pour rester installable avec les
+        autres modules EOQual qui en utilisent les nouveautés. Aucun
+        changement de code ni de comportement.
+
 1.3.1 (2026-12-19)
 
 :   -   eoqual-core épinglé sur v0.7.0, pour rester installable avec les
