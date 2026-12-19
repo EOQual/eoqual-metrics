@@ -194,7 +194,7 @@ pour le détail (mtf50, fwhm, n_edges, reliability, insufficient).
 
 Dans `_slanted_edge.py`, la détection et la sélection des arêtes sont
 propres à metrics ; le binning de l'ESF, la MTF (normalisée en fréquence
-nulle), la MTF@Nyquist, la MTF50 et la FWHM viennent d'`eoqual.core.edge`
+nulle), la MTF@Nyquist, la MTF50 et la FWHM viennent d'`eoqual.core.estimation.edge`
 (partagé avec eoqual-measure). La FWHM est calculée sur la LSF lissée par
 une gaussienne d'un demi-pixel, puis par la première traversée du
 demi-maximum de part et d'autre du pic : prendre le premier et le

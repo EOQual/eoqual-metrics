@@ -74,7 +74,7 @@ import numpy.typing as npt
 import pandas as pd
 from loguru import logger
 
-from eoqual.core.tiling import tile_bounds
+from eoqual.core.image.tiling import tile_bounds
 
 MetricFn = Callable[..., Union[float, Tuple[float, dict]]]
 

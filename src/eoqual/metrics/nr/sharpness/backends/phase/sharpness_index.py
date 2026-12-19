@@ -21,7 +21,7 @@ L. Moisan, "Periodic plus smooth image decomposition" (Journal of Mathematical I
 
 Implémentation de l'auteur, écrite à partir des formules de ces
 articles ; décomposition périodique et
-déquantification fournies par ``eoqual.core.fourier`` ; les moments μ et σ sont validés
+déquantification fournies par ``eoqual.core.fourier.transform`` ; les moments μ et σ sont validés
 contre une simulation Monte-Carlo (tests). Implémentation MATLAB de
 référence de l'auteur de la méthode :
 https://www.math.u-psud.fr/~moisan/soft/sharpness_index/
@@ -43,7 +43,7 @@ __all__        = [
 import numpy as np
 from scipy.special import log_ndtr
 
-from eoqual.core.fourier import dequantize, perdecomp
+from eoqual.core.fourier.transform import dequantize, perdecomp
 
 
 def _check_2d(image: np.ndarray) -> np.ndarray:

@@ -4,7 +4,12 @@
 
 Non publié
 
-:   -   Nommage PEP 8 (snake_case, avec exception pour la notation
+:   -   eoqual-core épinglé sur v0.6.0 (modules rangés en
+        sous-paquets) : imports `eoqual.core.fourier.transform`,
+        `eoqual.core.estimation.edge` et
+        `eoqual.core.image.tiling`. Aucun changement de
+        comportement.
+    -   Nommage PEP 8 (snake_case, avec exception pour la notation
         physique et mathématique). **Paramètres renommés** :
         `fmeasure(image=...)` (ex-`Image`) et `lpc_si(beta_k=...)`
         (ex-`Beta_k`) ; un appel positionnel est inchangé. Variables et

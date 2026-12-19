@@ -22,7 +22,7 @@ from scipy.ndimage import gaussian_filter1d
 from skimage.feature import canny
 from skimage.measure import label, regionprops
 
-from eoqual.core import edge as core_edge
+from eoqual.core.estimation import edge as core_edge
 
 from .....core.image_utils import normalize_histogram
 
@@ -133,7 +133,7 @@ def _mtf_from_esf(
     LSF (dérivée de l'ESF) -> fenêtrage de Hann -> FFT zéro-paddée -> MTF
     normalisée en fréquence nulle, puis MTF@Nyquist, MTF50 et FWHM.
 
-    Calcul de MTF et grandeurs dérivées délégués à :mod:`eoqual.core.edge`
+    Calcul de MTF et grandeurs dérivées délégués à :mod:`eoqual.core.estimation.edge`
     (partagés avec eoqual-measure).
 
     FWHM : calculée sur la LSF lissée par une gaussienne d'un demi-pixel
